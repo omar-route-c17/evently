@@ -9,6 +9,7 @@ class AppTheme {
   static const Color offWhite = Color(0xFFF0F0F0);
   static const Color black = Color(0xFF1C1C1C);
   static const Color grey = Color(0xFF686868);
+  static const Color lightGrey = Color(0xFFE9EAEB);
 
   static ThemeData lightTheme = ThemeData(
     primaryColor: primaryLight,
@@ -23,6 +24,17 @@ class AppTheme {
       backgroundColor: primaryLight,
       foregroundColor: white,
       shape: CircleBorder(),
+    ),
+    listTileTheme: ListTileThemeData(
+      tileColor: white,
+      minTileHeight: 0,
+      contentPadding: EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      titleTextStyle: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
+        color: black,
+      ),
     ),
     inputDecorationTheme: InputDecorationThemeData(
       filled: true,
