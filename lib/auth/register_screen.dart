@@ -1,3 +1,4 @@
+import 'package:evently/home_screen.dart';
 import 'package:evently/widgets/default_elevated_button.dart';
 import 'package:evently/widgets/default_text_form_field.dart';
 import 'package:flutter/material.dart';
@@ -84,5 +85,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  void register() {}
+  void register() {
+    Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+  }
 }
