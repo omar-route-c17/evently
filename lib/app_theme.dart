@@ -8,7 +8,8 @@ class AppTheme {
   static const Color white = Color(0xFFFFFFFF);
   static const Color offWhite = Color(0xFFF0F0F0);
   static const Color black = Color(0xFF1C1C1C);
-  static const Color grey = Color(0xFF686868);
+  static const Color darkGrey = Color(0xFF686868);
+  static const Color grey = Color(0xFFB9B9B9);
   static const Color lightGrey = Color(0xFFE9EAEB);
 
   static ThemeData lightTheme = ThemeData(
@@ -17,7 +18,7 @@ class AppTheme {
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: white,
       selectedItemColor: primaryLight,
-      unselectedItemColor: grey,
+      unselectedItemColor: darkGrey,
       type: BottomNavigationBarType.fixed,
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -42,7 +43,7 @@ class AppTheme {
       hintStyle: TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w400,
-        color: grey,
+        color: darkGrey,
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
@@ -53,7 +54,30 @@ class AppTheme {
         borderSide: BorderSide(color: offWhite),
       ),
     ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: primaryLight,
+        foregroundColor: white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        textStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: primaryLight,
+        textStyle: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+          decoration: .underline,
+        ),
+      ),
+    ),
     textTheme: TextTheme(
+      headlineSmall: TextStyle(
+        fontSize: 24,
+        fontWeight: FontWeight.w600,
+        color: primaryLight,
+      ),
       titleLarge: TextStyle(
         fontSize: 20,
         fontWeight: FontWeight.w500,
@@ -67,7 +91,7 @@ class AppTheme {
       titleSmall: TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w400,
-        color: grey,
+        color: darkGrey,
       ),
     ),
   );
