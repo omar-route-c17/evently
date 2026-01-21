@@ -1,3 +1,4 @@
+import 'package:evently/create_event_screen.dart';
 import 'package:evently/nav_bar_icon.dart';
 import 'package:evently/tabs/favorite/favorite_tab.dart';
 import 'package:evently/tabs/home/home_tab.dart';
@@ -23,6 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
         elevation: 0,
         currentIndex: currentIndex,
         onTap: (index) {
+          if (currentIndex == index) return;
           currentIndex = index;
           setState(() {});
         },
@@ -45,7 +47,8 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () =>
+            Navigator.of(context).pushNamed(CreateEventScreen.routeName),
         child: Icon(Icons.add, size: 28),
       ),
     );
