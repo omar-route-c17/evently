@@ -1,6 +1,7 @@
 import 'package:evently/auth/register_screen.dart';
 import 'package:evently/firebase_service.dart';
 import 'package:evently/home_screen.dart';
+import 'package:evently/l10n/app_localizations.dart';
 import 'package:evently/providers/user_provider.dart';
 import 'package:evently/ui_utils.dart';
 import 'package:evently/widgets/default_elevated_button.dart';
@@ -68,17 +69,23 @@ class _LoginScreenState extends State<LoginScreen> {
                   isPassword: true,
                 ),
                 SizedBox(height: screenHeight * 0.04),
-                DefaultElevatedButton(label: 'Login', onPressed: login),
+                DefaultElevatedButton(
+                  label: AppLocalizations.of(context)!.login,
+                  onPressed: login,
+                ),
                 SizedBox(height: 8),
                 Row(
                   mainAxisAlignment: .center,
                   children: [
-                    Text('Don’t have an account?', style: textTheme.titleSmall),
+                    Text(
+                      AppLocalizations.of(context)!.doNotHaveAccount,
+                      style: textTheme.titleSmall,
+                    ),
                     TextButton(
                       onPressed: () => Navigator.of(
                         context,
                       ).pushReplacementNamed(RegisterScreen.routeName),
-                      child: Text('Register'),
+                      child: Text(AppLocalizations.of(context)!.register),
                     ),
                   ],
                 ),

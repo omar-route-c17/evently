@@ -47,7 +47,7 @@ class AppTheme {
       titleTextStyle: TextStyle(
         fontSize: 16,
         fontWeight: FontWeight.w500,
-        color: white,
+        color: black,
       ),
     ),
     inputDecorationTheme: InputDecorationThemeData(
