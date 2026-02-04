@@ -1,5 +1,7 @@
 import 'package:evently/app_theme.dart';
+import 'package:evently/providers/settings_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class TabItem extends StatelessWidget {
   String label;
@@ -11,12 +13,24 @@ class TabItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Color primaryColor = Theme.of(context).primaryColor;
+    SettingsProvider settingsProvider = Provider.of<SettingsProvider>(context);
 
     return Container(
       padding: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
       decoration: BoxDecoration(
-        color: isSelected ? primaryColor : AppTheme.white,
+        color: isSelected
+            ? primaryColor
+            : settingsProvider.isDark
+            ? AppTheme.navy
+            : AppTheme.white,
         borderRadius: BorderRadius.circular(16),
+        border: isSelected
+            ? null
+            : Border.all(
+                color: settingsProvider.isDark
+                    ? AppTheme.borderDark
+                    : AppTheme.offWhite,
+              ),
       ),
       child: Row(
         children: [
@@ -25,7 +39,11 @@ class TabItem extends StatelessWidget {
           Text(
             label,
             style: Theme.of(context).textTheme.titleMedium!.copyWith(
-              color: isSelected ? AppTheme.white : AppTheme.black,
+              color: isSelected
+                  ? AppTheme.white
+                  : settingsProvider.isDark
+                  ? AppTheme.white
+                  : AppTheme.black,
             ),
           ),
         ],

@@ -3,6 +3,7 @@ import 'package:evently/auth/login_screen.dart';
 import 'package:evently/firebase_service.dart';
 import 'package:evently/models/language_model.dart';
 import 'package:evently/models/user_model.dart';
+import 'package:evently/providers/settings_provider.dart';
 import 'package:evently/providers/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -11,6 +12,7 @@ import 'package:provider/provider.dart';
 class ProfileTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    SettingsProvider settingsProvider = Provider.of<SettingsProvider>(context);
     UserModel currentUser = Provider.of<UserProvider>(context).currentUser!;
     TextTheme textTheme = Theme.of(context).textTheme;
 
@@ -31,8 +33,10 @@ class ProfileTab extends StatelessWidget {
           Text(currentUser.email, style: textTheme.titleSmall),
           SizedBox(height: 32),
           SwitchListTile(
-            value: true,
-            onChanged: (value) {},
+            value: settingsProvider.isDark,
+            onChanged: (isDark) {
+              settingsProvider.changeTheme(isDark ? .dark : .light);
+            },
             title: Text('Dark Mode'),
             activeTrackColor: Theme.of(context).primaryColor,
             inactiveTrackColor: AppTheme.lightGrey,
